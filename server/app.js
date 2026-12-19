@@ -30,7 +30,9 @@ async function useDb() {
 }
 
 async function allFreelancers() {
-  return (await useDb()) ? Freelancer.find().lean() : sample;
+  const list = (await useDb()) ? await Freelancer.find().lean() : sample;
+  // make sure every freelancer has a photo, even older database records
+  return list.map((f) => ({ ...f, photo: f.photo || `/images/freelancers/${f.slug}.svg` }));
 }
 
 // ---- Routes ----

@@ -8,7 +8,8 @@ export default function Navbar() {
     <header className="nav">
       <div className="container nav-inner">
         <Link to="/" className="logo" onClick={close}>
-          arif<span>get</span>
+          <img src="/images/logo-mark.svg" alt="" width="36" height="36" />
+          <b>arif<span>get</span></b>
         </Link>
         <button
           className="nav-toggle"

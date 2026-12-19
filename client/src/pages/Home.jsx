@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar.jsx';
 import FreelancerCard from '../components/FreelancerCard.jsx';
+import Avatar from '../components/Avatar.jsx';
 import { getCategories, getFreelancers } from '../api.js';
 
 export default function Home() {
@@ -25,17 +26,31 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="container hero-inner">
-          <h1>Welcome to Arifget. Hire Ethiopian talent you can trust.</h1>
-          <p className="lead">
-            Browse skilled freelancers, compare services and prices, and start your project in minutes.
-          </p>
-          <SearchBar big onSearch={goSearch} placeholder="Try “React”, “logo” or “Bahir Dar”" />
-          <p className="hero-tags">
-            Popular:
-            {['Logo design', 'Translation', 'Flutter', 'SEO'].map((t) => (
-              <button key={t} onClick={() => goSearch(t)}>{t}</button>
+          <div className="hero-copy">
+            <h1>Welcome to Arifget. Hire Ethiopian talent you can trust.</h1>
+            <p className="lead">
+              Browse skilled freelancers, compare services and prices, and start your project in minutes.
+            </p>
+            <SearchBar big onSearch={goSearch} placeholder="Try “React”, “logo” or “Bahir Dar”" />
+            <p className="hero-tags">
+              Popular:
+              {['Logo design', 'Translation', 'Flutter', 'SEO'].map((t) => (
+                <button key={t} onClick={() => goSearch(t)}>{t}</button>
+              ))}
+            </p>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            {featured.slice(0, 3).map((f, i) => (
+              <div key={f.slug} className={`hero-card hc${i}`}>
+                <Avatar name={f.name} color={f.color} src={f.photo} className="cover" />
+                <div className="hero-cap">
+                  <strong>{f.name}</strong>
+                  <span>{f.title}</span>
+                  <em>★ {f.rating.toFixed(1)} · {f.reviews} reviews</em>
+                </div>
+              </div>
             ))}
-          </p>
+          </div>
         </div>
       </section>
 

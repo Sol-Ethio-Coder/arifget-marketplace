@@ -32,7 +32,7 @@ export default function Profile() {
       <div className="profile">
         <div className="profile-main">
           <div className="profile-head">
-            <Avatar name={f.name} color={f.color} size={96} />
+            <Avatar name={f.name} color={f.color} src={f.photo} size={120} className="round profile-photo" />
             <div>
               <h1>{f.name}</h1>
               <p className="lead-sm">{f.title}</p>

@@ -8,6 +8,7 @@ const ServiceSchema = new mongoose.Schema(
 const FreelancerSchema = new mongoose.Schema({
   slug: { type: String, unique: true, required: true },
   name: { type: String, required: true },
+  photo: String,
   title: String,
   category: String,
   location: String,
